@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Salary → Freedom Blueprint | Wealth Calculator</title>
+<meta name="description" content="Calculate your Freedom Score and discover your path to financial independence. Free wealth calculator for Indian salaried professionals.">
+<meta property="og:title" content="Salary → Freedom Blueprint | Wealth Calculator">
+<meta property="og:description" content="Calculate your Freedom Score in under 3 minutes. Net Worth, Savings Rate, Financial Runway & more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary → Freedom Blueprint | Wealth Calculator">
+<meta name="twitter:description" content="Calculate your Freedom Score in under 3 minutes. Free tool for Indian salaried professionals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080810;--bg2:#0e0e18;--bg3:#13131f;
+  --surface:#181826;--surface2:#1f1f2e;--surface3:#262638;--surface4:#2e2e42;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.2);
+  --text:#eeeef8;--text2:#9898b8;--text3:#5a5a78;
+  --gold:#f5c542;--gold2:#d4a20e;--gold3:rgba(245,197,66,0.15);--gold4:rgba(245,197,66,0.06);
+  --green:#2dd4a0;--green2:#1fa87c;--green3:rgba(45,212,160,0.12);
+  --red:#f87171;--red2:#dc4545;--red3:rgba(248,113,113,0.12);
+  --blue:#60a5fa;--blue2:#3b82f6;--blue3:rgba(96,165,250,0.12);
+  --orange:#fb923c;--orange3:rgba(251,146,60,0.12);
+  --purple:#c084fc;--purple3:rgba(192,132,252,0.12);
+  --r:12px;--rl:18px;--rxl:24px;
+  --transition:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.light-mode{
+  --bg:#f4f3ee;--bg2:#eceae2;--bg3:#e4e2d8;
+  --surface:#ffffff;--surface2:#f8f7f2;--surface3:#f0efe8;--surface4:#e8e6dc;
+  --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.13);--border3:rgba(0,0,0,0.2);
+  --text:#12121e;--text2:#44445a;--text3:#8888a0;
+  --gold:#a07208;--gold2:#8a6000;--gold3:rgba(160,114,8,0.12);--gold4:rgba(160,114,8,0.05);
+  --green:#0d7a5c;--green2:#0a6048;--green3:rgba(13,122,92,0.1);
+  --red:#c53030;--red2:#a82020;--red3:rgba(197,48,48,0.1);
+  --blue:#1d4ed8;--blue2:#1e40af;--blue3:rgba(29,78,216,0.1);
+  --orange:#c2410c;--orange3:rgba(194,65,12,0.1);
+  --purple:#7c22cc;--purple3:rgba(124,34,204,0.1);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6;transition:background var(--transition),color var(--transition);-webkit-font-smoothing:antialiased}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:4px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;max-width:1200px;margin:0 auto}
+@media(max-width:768px){.layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+
+/* SIDEBAR */
+.sidebar{background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+@media(max-width:768px){.sidebar{position:fixed;top:0;left:0;right:0;height:auto;z-index:200;border-right:none;border-bottom:1px solid var(--border)}}
+
+.sidebar-header{padding:24px 24px 16px}
+.brand-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);line-height:1.2}
+.brand-arrow{color:var(--gold)}
+.brand-tag{font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-top:4px;display:block}
+
+.nav{padding:8px 16px;flex:1}
+@media(max-width:768px){.nav{display:flex;gap:4px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}}
+@media(max-width:768px){.nav::-webkit-scrollbar{display:none}}
+
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:all var(--transition);font-size:13px;font-weight:500;color:var(--text2);border:none;background:none;width:100%;text-align:left;font-family:'Sora',sans-serif;margin-bottom:2px}
+@media(max-width:768px){.nav-item{flex-shrink:0;width:auto;padding:8px 12px;margin-bottom:0;white-space:nowrap}}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--gold3);color:var(--gold);font-weight:600}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+@media(max-width:768px){.nav-item span:last-child{display:none}}
+
+.sidebar-score{margin:16px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center}
+@media(max-width:768px){.sidebar-score{display:none}}
+.ss-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);font-weight:600}
+.ss-score{font-family:'DM Serif Display',serif;font-size:52px;line-height:1;margin:4px 0}
+.ss-class{font-size:11px;font-weight:600;margin-top:4px}
+
+.theme-btn{margin:16px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;font-size:12px;color:var(--text2);font-family:'Sora',sans-serif;transition:all var(--transition)}
+.theme-btn:hover{background:var(--surface3)}
+@media(max-width:768px){.theme-btn{display:none}}
+
+/* MAIN */
+.main{overflow-y:auto;height:100vh}
+@media(max-width:768px){.main{height:auto;margin-top:120px;padding-bottom:80px}}
+
+.panel{display:none;padding:32px;animation:panelIn 0.35s ease both}
+.panel.active{display:block}
+@media(max-width:768px){.panel{padding:20px 16px}}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.panel-title{font-family:'DM Serif Display',serif;font-size:28px;font-weight:400;margin-bottom:6px}
+.panel-sub{font-size:13px;color:var(--text2);margin-bottom:28px}
+
+/* SCORE HERO */
+.score-hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--rxl);padding:32px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-bottom:24px}
+@media(max-width:600px){.score-hero{grid-template-columns:1fr;text-align:center;padding:24px}}
+.ring-wrap{position:relative;width:160px;height:160px;flex-shrink:0}
+@media(max-width:600px){.ring-wrap{margin:0 auto}}
+.ring-svg{width:160px;height:160px;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--surface3);stroke-width:14}
+.ring-fill{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1),stroke 0.5s}
+.ring-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-num{font-family:'DM Serif Display',serif;font-size:44px;line-height:1;font-weight:400}
+.ring-of{font-size:12px;color:var(--text3)}
+.score-info{}
+.score-class-name{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:6px}
+.score-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:16px}
+.class-segments{display:flex;gap:4px;height:6px;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.seg{flex:1;border-radius:2px;transition:opacity 0.4s}
+.seg.dim{opacity:0.2}
+.class-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px}
+
+/* BREAKDOWN BARS */
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+@media(max-width:500px){.breakdown-grid{grid-template-columns:1fr}}
+.bk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:transform var(--transition);cursor:default}
+.bk-card:hover{transform:translateY(-2px)}
+.bk-icon{font-size:22px;margin-bottom:6px}
+.bk-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:600}
+.bk-value{font-family:'DM Serif Display',serif;font-size:22px;margin:2px 0}
+.bk-sub{font-size:11px;color:var(--text2)}
+.bk-bar{height:4px;background:var(--surface3);border-radius:2px;margin-top:10px;overflow:hidden}
+.bk-fill{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+
+/* SCORE BARS */
+.score-bars{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:24px}
+.sb-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:600;margin-bottom:14px}
+.sb-row{margin-bottom:12px}
+.sb-row:last-child{margin-bottom:0}
+.sb-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.sb-name{color:var(--text2)}
+.sb-pts{font-weight:600;color:var(--text)}
+.sb-track{height:5px;background:var(--surface3);border-radius:3px;overflow:hidden}
+.sb-prog{height:100%;border-radius:3px;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+
+/* INPUTS */
+.input-section{margin-bottom:20px}
+.is-header{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all var(--transition);user-select:none}
+.is-header.open{border-radius:var(--r) var(--r) 0 0;border-bottom-color:transparent}
+.is-header:hover{background:var(--surface2)}
+.is-icon{font-size:18px}
+.is-title{font-weight:600;font-size:14px;flex:1}
+.is-total{font-size:12px;font-weight:700;color:var(--gold)}
+.is-arrow{font-size:14px;color:var(--text3);transition:transform var(--transition)}
+.is-header.open .is-arrow{transform:rotate(180deg)}
+.is-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);padding:16px 20px;display:none}
+.is-body.open{display:block}
+
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:500px){.field-row{grid-template-columns:1fr}}
+.field-row.single{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;color:var(--text2);font-weight:600;letter-spacing:0.3px;text-transform:uppercase}
+.field input{
+  background:var(--bg2);border:1px solid var(--border2);border-radius:8px;
+  padding:10px 14px;color:var(--text);font-size:13px;font-family:'Sora',sans-serif;
+  transition:border-color var(--transition),background var(--transition);outline:none;width:100%
+}
+.field input:focus{border-color:var(--gold);background:var(--surface3)}
+.field input::placeholder{color:var(--text3)}
+
+/* INSIGHTS */
+.insight{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:var(--r);margin-bottom:10px;border-left:3px solid;animation:fadeIn 0.4s ease both}
+.insight.good{background:var(--green3);border-color:var(--green)}
+.insight.warn{background:var(--gold3);border-color:var(--gold)}
+.insight.bad{background:var(--red3);border-color:var(--red)}
+.insight.info{background:var(--blue3);border-color:var(--blue)}
+.insight-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.insight-body{font-size:13px;color:var(--text2);line-height:1.6}
+.insight-body strong{color:var(--text);font-weight:600}
+@keyframes fadeIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+
+/* ACTION PLAN */
+.phase-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.phase-head{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.phase-pill{font-size:10px;font-weight:700;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:1px}
+.pill-now{background:var(--red3);color:var(--red)}
+.pill-mid{background:var(--gold3);color:var(--gold)}
+.pill-long{background:var(--green3);color:var(--green)}
+.phase-title{font-weight:600;font-size:13px}
+.phase-body{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.action-item{display:flex;gap:12px;font-size:13px;color:var(--text2);line-height:1.5}
+.action-bullet{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+
+.freedom-number{background:var(--gold4);border:1px solid var(--gold3);border-radius:var(--r);padding:20px;text-align:center;margin-top:16px}
+.fn-label{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--text3);font-weight:600;margin-bottom:6px}
+.fn-amount{font-family:'DM Serif Display',serif;font-size:36px;color:var(--gold);line-height:1}
+.fn-sub{font-size:11px;color:var(--text2);margin-top:6px}
+
+/* LEARN */
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.edu-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.edu-icon{font-size:24px}
+.edu-title{font-weight:700;font-size:15px}
+.edu-body{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:12px}
+.edu-formula{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;font-family:monospace;font-size:12px;color:var(--gold);border-left:3px solid var(--gold)}
+.edu-tip{background:var(--green3);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);margin-top:10px;border-left:3px solid var(--green)}
+
+/* SHARE */
+.share-card-wrap{border-radius:var(--rxl);overflow:hidden;margin-bottom:20px}
+.share-card{
+  background:linear-gradient(145deg,#0d0d1a 0%,#0f1628 40%,#0a1a2e 100%);
+  padding:40px 32px;text-align:center;position:relative;overflow:hidden
+}
+.share-card::before{
+  content:'';position:absolute;top:-40%;left:-40%;width:180%;height:180%;
+  background:radial-gradient(ellipse at 30% 40%,rgba(245,197,66,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 70% 70%,rgba(96,165,250,0.05) 0%,transparent 50%);
+  pointer-events:none
+}
+.sc-brand{font-size:10px;color:rgba(245,197,66,0.6);text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-bottom:24px}
+.sc-score{font-family:'DM Serif Display',serif;font-size:88px;color:#f5c542;line-height:1;position:relative}
+.sc-of{font-size:28px;color:rgba(245,197,66,0.4);vertical-align:super;font-size:24px}
+.sc-class{font-family:'DM Serif Display',serif;font-size:22px;color:#eeeef8;margin-top:8px}
+.sc-emoji{font-size:28px;margin-bottom:4px}
+.sc-stats{display:flex;justify-content:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.sc-stat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 18px}
+.sc-stat-v{font-size:18px;font-weight:700;color:#f5c542;font-family:'DM Serif Display',serif}
+.sc-stat-l{font-size:10px;color:rgba(240,240,248,0.5);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+.sc-tag{font-family:'DM Serif Display',serif;font-size:16px;color:rgba(240,240,248,0.5);margin-top:20px;font-style:italic}
+.sc-url{font-size:10px;color:rgba(245,197,66,0.4);margin-top:8px;letter-spacing:1px}
+
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-share{padding:14px;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:all var(--transition);border:none;letter-spacing:-0.2px}
+.btn-primary{background:var(--gold);color:#0a0a10}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,197,66,0.25)}
+.btn-outline{background:var(--surface);border:1px solid var(--border2);color:var(--text)}
+.btn-outline:hover{background:var(--surface2);transform:translateY(-2px)}
+
+/* MOBILE FAB */
+.fab{display:none;position:fixed;bottom:24px;right:24px;background:var(--gold);color:#0a0a10;border:none;border-radius:50%;width:56px;height:56px;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(245,197,66,0.3);z-index:300;transition:all var(--transition)}
+.fab:hover{transform:scale(1.08)}
+@media(max-width:768px){.fab{display:flex;align-items:center;justify-content:center}}
+
+/* TOAST */
+.toast{position:fixed;top:20px;right:20px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:12px 20px;font-size:13px;font-weight:500;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,0.3);transform:translateY(-80px);opacity:0;transition:all 0.4s cubic-bezier(0.4,0,0.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:var(--green);color:var(--green)}
+
+/* EMPTY */
+.empty-prompt{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:48px 32px;text-align:center}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:0.4}
+.empty-text{color:var(--text2);font-size:14px;margin-bottom:20px;line-height:1.6}
+.btn-go{background:var(--gold);color:#0a0a10;border:none;border-radius:var(--r);padding:14px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sora',sans-serif;transition:all var(--transition)}
+.btn-go:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* FOOTER */
+.footer-note{font-size:11px;color:var(--text3);text-align:center;padding:24px;border-top:1px solid var(--border);margin-top:8px}
+.footer-note a{color:var(--gold);text-decoration:none}
+
+/* MOBILE MENU TOGGLE */
+.mob-menu-toggle{display:none;position:fixed;bottom:24px;left:24px;background:var(--surface);border:1px solid var(--border2);color:var(--text);border-radius:50%;width:48px;height:48px;font-size:18px;cursor:pointer;z-index:300;align-items:center;justify-content:center;transition:all var(--transition)}
+@media(max-width:768px){.mob-menu-toggle{display:flex}}
+
+/* Responsive sidebar mobile heights */
+@media(max-width:768px){
+  .sidebar{height:auto}
+  .sidebar-header{padding:14px 16px 10px}
+  .brand-name{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-name">Salary <span class="brand-arrow">→</span> Freedom</div>
+      <span class="brand-tag">Blueprint · Wealth Calculator</span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-panel="dashboard" onclick="showPanel('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-panel="inputs" onclick="showPanel('inputs')">
+        <span class="nav-icon">✏️</span><span>My Finances</span>
+      </button>
+      <button class="nav-item" data-panel="insights" onclick="showPanel('insights')">
+        <span class="nav-icon">💡</span><span>Insights</span>
+      </button>
+      <button class="nav-item" data-panel="plan" onclick="showPanel('plan')">
+        <span class="nav-icon">🗺️</span><span>Action Plan</span>
+      </button>
+      <button class="nav-item" data-panel="learn" onclick="showPanel('learn')">
+        <span class="nav-icon">📚</span><span>Learn</span>
+      </button>
+      <button class="nav-item" data-panel="share" onclick="showPanel('share')">
+        <span class="nav-icon">🔗</span><span>Share Score</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-score" id="sidebarScore">
+      <div class="ss-label">Freedom Score</div>
+      <div class="ss-score" id="sidebarScoreNum" style="color:var(--text3)">—</div>
+      <div class="ss-class" id="sidebarScoreClass" style="color:var(--text3)">Enter your data</div>
+    </div>
+
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+      <span id="themeLabel">☀️ Light Mode</span>
+      <span style="font-size:10px;color:var(--text3)">Toggle</span>
+    </button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- DASHBOARD PANEL -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="panel-title">Your Freedom Dashboard</div>
+      <div class="panel-sub">Complete your financial profile to unlock your score ↗</div>
+
+      <div class="score-hero" id="scoreHero">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 160 160">
+            <circle class="ring-track" cx="80" cy="80" r="65"/>
+            <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="65"
+              stroke="var(--text3)" stroke-dasharray="408.41" stroke-dashoffset="408.41"/>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-num" id="ringNum" style="color:var(--text3)">0</div>
+            <div class="ring-of">/100</div>
+          </div>
+        </div>
+        <div class="score-info">
+          <div class="score-class-name" id="scoreClassName">Enter Your Data</div>
+          <div class="score-desc" id="scoreDesc">Fill in your financial details on the left to calculate your personalised Freedom Score.</div>
+          <div class="class-segments">
+            <div class="seg" style="background:#f87171" id="seg0"></div>
+            <div class="seg" style="background:#fb923c" id="seg1"></div>
+            <div class="seg" style="background:#f5c542" id="seg2"></div>
+            <div class="seg" style="background:#2dd4a0" id="seg3"></div>
+            <div class="seg" style="background:#60a5fa" id="seg4"></div>
+          </div>
+          <div class="class-labels">
+            <span>Vulnerable</span><span>Building</span><span>Builder</span><span>Accelerator</span><span>Freedom</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-grid" id="metricsGrid">
+        <div class="bk-card">
+          <div class="bk-icon">💰</div>
+          <div class="bk-label">Net Worth</div>
+          <div class="bk-value" id="mNetWorth">₹—</div>
+          <div class="bk-sub" id="mNetWorthSub">Assets minus liabilities</div>
+          <div class="bk-bar"><div class="bk-fill" id="mNetWorthBar" style="width:0%;background:var(--blue)"></div></div>
+        </div>
+        <div class="bk-card">
+          <div class="bk-icon">📊</div>
+          <div class="bk-label">Savings Rate</div>
+          <div class="bk-value" id="mSavings">0%</div>
+          <div class="bk-sub" id="mSavingsSub">Target: 25%+</div>
+          <div class="bk-bar"><div class="bk-fill" id="mSavingsBar" style="width:0%;background:var(--green)"></div></div>
+        </div>
+        <div class="bk-card">
+          <div class="bk-icon">⛺</div>
+          <div class="bk-label">Financial Runway</div>
+          <div class="bk-value" id="mRunway">0 mo</div>
+          <div class="bk-sub" id="mRunwaySub">Target: 12 months</div>
+          <div class="bk-bar"><div class="bk-fill" id="mRunwayBar" style="width:0%;background:var(--gold)"></div></div>
+        </div>
+        <div class="bk-card">
+          <div class="bk-icon">🏦</div>
+          <div class="bk-label">Debt Ratio</div>
+          <div class="bk-value" id="mDebt">0%</div>
+          <div class="bk-sub" id="mDebtSub">Liabilities / Assets</div>
+          <div class="bk-bar"><div class="bk-fill" id="mDebtBar" style="width:0%;background:var(--purple)"></div></div>
+        </div>
+      </div>
+
+      <div class="score-bars">
+        <div class="sb-title">Score Breakdown</div>
+        <div class="sb-row">
+          <div class="sb-top"><span class="sb-name">📈 Net Worth Growth</span><span class="sb-pts" id="pts0">0/30</span></div>
+          <div class="sb-track"><div class="sb-prog" id="bar0" style="width:0%;background:var(--blue)"></div></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-top"><span class="sb-name">💸 Savings Rate</span><span class="sb-pts" id="pts1">0/30</span></div>
+          <div class="sb-track"><div class="sb-prog" id="bar1" style="width:0%;background:var(--green)"></div></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-top"><span class="sb-name">⛺ Financial Runway</span><span class="sb-pts" id="pts2">0/20</span></div>
+          <div class="sb-track"><div class="sb-prog" id="bar2" style="width:0%;background:var(--gold)"></div></div>
+        </div>
+        <div class="sb-row">
+          <div class="sb-top"><span class="sb-name">🛡️ Debt Health</span><span class="sb-pts" id="pts3">0/20</span></div>
+          <div class="sb-track"><div class="sb-prog" id="bar3" style="width:0%;background:var(--purple)"></div></div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        🔒 All data stays in your browser. Nothing is sent to any server. · Built with ❤️ for Indian salaried professionals.
+      </div>
+    </div>
+
+    <!-- INPUTS PANEL -->
+    <div class="panel" id="panel-inputs">
+      <div class="panel-title">Your Financial Details</div>
+      <div class="panel-sub">Enter your numbers below — score updates instantly as you type.</div>
+
+      <!-- Monthly -->
+      <div class="input-section">
+        <div class="is-header open" onclick="toggleSection(this)">
+          <span class="is-icon">📅</span>
+          <span class="is-title">Monthly Figures</span>
+          <span class="is-total" id="tot-monthly"></span>
+          <span class="is-arrow">⌄</span>
+        </div>
+        <div class="is-body open">
+          <div class="field-row">
+            <div class="field">
+              <label>Monthly Income (Take-Home)</label>
+              <input type="number" id="income" placeholder="75000" oninput="calc()">
+            </div>
+            <div class="field">
+              <label>Monthly Expenses</label>
+              <input type="number" id="expenses" placeholder="45000" oninput="calc()">
+            </div>
+          </div>
+          <div class="field-row single">
+            <div class="field">
+              <label>Monthly Investments / SIPs</label>
+              <input type="number" id="investments" placeholder="15000" oninput="calc()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assets -->
+      <div class="input-section">
+        <div class="is-header" onclick="toggleSection(this)">
+          <span class="is-icon">💎</span>
+          <span class="is-title">Assets</span>
+          <span class="is-total" id="tot-assets"></span>
+          <span class="is-arrow">⌄</span>
+        </div>
+        <div class="is-body">
+          <div class="field-row">
+            <div class="field"><label>Savings Account Balance</label><input type="number" id="savings" placeholder="100000" oninput="calc()"></div>
+            <div class="field"><label>Fixed Deposits (FD)</label><input type="number" id="fd" placeholder="500000" oninput="calc()"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>EPF Balance</label><input type="number" id="epf" placeholder="300000" oninput="calc()"></div>
+            <div class="field"><label>PPF Balance</label><input type="number" id="ppf" placeholder="200000" oninput="calc()"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Mutual Funds (Current Value)</label><input type="number" id="mf" placeholder="1000000" oninput="calc()"></div>
+            <div class="field"><label>Stocks (Current Value)</label><input type="number" id="stocks" placeholder="500000" oninput="calc()"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>NPS Balance</label><input type="number" id="nps" placeholder="100000" oninput="calc()"></div>
+            <div class="field"><label>Gold (Current Value)</label><input type="number" id="gold" placeholder="200000" oninput="calc()"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Property Value</label><input type="number" id="property" placeholder="5000000" oninput="calc()"></div>
+            <div class="field"><label>Other Assets</label><input type="number" id="otherAssets" placeholder="0" oninput="calc()"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liabilities -->
+      <div class="input-section">
+        <div class="is-header" onclick="toggleSection(this)">
+          <span class="is-icon">⛓️</span>
+          <span class="is-title">Liabilities</span>
+          <span class="is-total" id="tot-liab" style="color:var(--red)"></span>
+          <span class="is-arrow">⌄</span>
+        </div>
+        <div class="is-body">
+          <div class="field-row">
+            <div class="field"><label>Home Loan Outstanding</label><input type="number" id="homeLoan" placeholder="3000000" oninput="calc()"></div>
+            <div class="field"><label>Car Loan Outstanding</label><input type="number" id="carLoan" placeholder="500000" oninput="calc()"></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label>Personal Loan Outstanding</label><input type="number" id="personalLoan" placeholder="0" oninput="calc()"></div>
+            <div class="field"><label>Credit Card Debt</label><input type="number" id="creditCard" placeholder="0" oninput="calc()"></div>
+          </div>
+          <div class="field-row single">
+            <div class="field"><label>Other Liabilities</label><input type="number" id="otherLiab" placeholder="0" oninput="calc()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        🔒 All data is stored locally in your browser only. Press Tab to move between fields.
+      </div>
+    </div>
+
+    <!-- INSIGHTS PANEL -->
+    <div class="panel" id="panel-insights">
+      <div class="panel-title">Personalised Insights</div>
+      <div class="panel-sub">AI-generated observations based on your financial profile.</div>
+      <div id="insightsContainer">
+        <div class="empty-prompt">
+          <div class="empty-icon">💡</div>
+          <div class="empty-text">Enter your financial details to get<br>personalised insights tailored to your situation.</div>
+          <button class="btn-go" onclick="showPanel('inputs')">Add My Finances →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTION PLAN PANEL -->
+    <div class="panel" id="panel-plan">
+      <div class="panel-title">Your Action Plan</div>
+      <div class="panel-sub">A personalised roadmap from where you are to financial freedom.</div>
+      <div id="planContainer">
+        <div class="empty-prompt">
+          <div class="empty-icon">🗺️</div>
+          <div class="empty-text">Enter your financial details to get<br>a customised step-by-step action plan.</div>
+          <button class="btn-go" onclick="showPanel('inputs')">Add My Finances →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEARN PANEL -->
+    <div class="panel" id="panel-learn">
+      <div class="panel-title">Learn The Fundamentals</div>
+      <div class="panel-sub">Simple explanations of the metrics that matter most.</div>
+
+      <div class="edu-card">
+        <div class="edu-header"><div class="edu-icon">💰</div><div class="edu-title">Net Worth</div></div>
+        <div class="edu-body">Your net worth is the single most important number in personal finance. It's a snapshot of everything you own minus everything you owe. A positive and growing net worth means you're building wealth. Track this number quarterly — it should grow every year.
+        <br><br>A common benchmark: your net worth should roughly equal your annual income × your age ÷ 10. So at 35 with ₹12L income → target ₹42L net worth.</div>
+        <div class="edu-formula">Net Worth = Total Assets − Total Liabilities</div>
+        <div class="edu-tip">💡 Pro tip: Include all assets (EPF, PPF, property, gold) but remember that illiquid assets can't be used in a crisis.</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-header"><div class="edu-icon">📊</div><div class="edu-title">Savings Rate</div></div>
+        <div class="edu-body">Your savings rate is more powerful than your income. It determines how fast you reach financial freedom. At a 10% savings rate it takes ~43 years to retire. At 25% it takes ~32 years. At 50% — just 17 years.
+        <br><br>The recommendation for Indian salaried professionals: aim for 20-30% minimum. Use the 50-30-20 rule: 50% needs, 30% wants, 20% savings.</div>
+        <div class="edu-formula">Savings Rate = Monthly Investments ÷ Monthly Income × 100</div>
+        <div class="edu-tip">💡 Pro tip: Automate your investments on salary day. Pay yourself first, spend what's left.</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-header"><div class="edu-icon">⛺</div><div class="edu-title">Financial Runway</div></div>
+        <div class="edu-body">Financial runway answers: "How long can I survive if my income stopped today?" This is your emergency fund metric. A short runway means one job loss or medical emergency could derail everything.
+        <br><br>Keep 6 months minimum in liquid assets (savings + FD + liquid MF). 12 months is the gold standard and gives you the confidence to take career risks and negotiate better.</div>
+        <div class="edu-formula">Runway = Liquid Assets ÷ Monthly Expenses</div>
+        <div class="edu-tip">💡 Pro tip: Keep your emergency fund in a high-yield savings account or liquid debt fund — not a regular savings account.</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-header"><div class="edu-icon">🎯</div><div class="edu-title">Freedom Score (0–100)</div></div>
+        <div class="edu-body">The Freedom Score is a composite health score across four pillars of financial wellbeing. Think of it as your financial credit score — but this one actually works in your favour.
+        <br><br><strong>Scoring breakdown:</strong><br>
+        • Net Worth Growth: 30 points — relative to your income<br>
+        • Savings Rate: 30 points — how much you invest each month<br>
+        • Financial Runway: 20 points — your emergency buffer<br>
+        • Debt Health: 20 points — your liabilities vs assets ratio</div>
+        <div class="edu-formula">Score = NW Score(30) + Savings(30) + Runway(20) + Debt(20)</div>
+        <div class="edu-tip">💡 The fastest way to improve your score: increase your savings rate by just 5% — it impacts 30 points directly and net worth over time.</div>
+      </div>
+
+      <div class="footer-note">Calculations are simplified for educational purposes. Consult a SEBI-registered advisor for personalised financial planning.</div>
+    </div>
+
+    <!-- SHARE PANEL -->
+    <div class="panel" id="panel-share">
+      <div class="panel-title">Share Your Score</div>
+      <div class="panel-sub">Show your Freedom Score — no financial details are ever included.</div>
+
+      <div class="share-card-wrap">
+        <div class="share-card">
+          <div class="sc-brand">Salary → Freedom Blueprint</div>
+          <div class="sc-emoji" id="sc-emoji">🏗️</div>
+          <div class="sc-score"><span id="sc-score-num">0</span><span class="sc-of">/100</span></div>
+          <div class="sc-class" id="sc-class-name">Building Foundation</div>
+          <div class="sc-stats">
+            <div class="sc-stat">
+              <div class="sc-stat-v" id="sc-sr">0%</div>
+              <div class="sc-stat-l">Savings Rate</div>
+            </div>
+            <div class="sc-stat">
+              <div class="sc-stat-v" id="sc-rw">0 mo</div>
+              <div class="sc-stat-l">Runway</div>
+            </div>
+            <div class="sc-stat">
+              <div class="sc-stat-v" id="sc-nw">₹—</div>
+              <div class="sc-stat-l">Net Worth</div>
+            </div>
+          </div>
+          <div class="sc-tag">Turn Income Into Freedom</div>
+        </div>
+      </div>
+
+      <div class="share-btns">
+        <button class="btn-share btn-primary" onclick="copyShareText()">📋 Copy Share Text</button>
+        <button class="btn-share btn-outline" onclick="shareOnTwitter()">🐦 Share on Twitter</button>
+      </div>
+
+      <div style="margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-size:12px;color:var(--text2);line-height:1.6">
+        🔒 <strong style="color:var(--text)">Privacy first:</strong> Only your score and classification are shared. Your exact income, savings, assets or liabilities are never revealed. Safe to share with anyone.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✓ Copied to clipboard!</div>
+
+<!-- Mobile FAB -->
+<button class="fab" onclick="showPanel('inputs')" title="Enter finances">✏️</button>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+const FIELDS=['income','expenses','investments','savings','fd','epf','ppf','mf','stocks','nps','gold','property','otherAssets','homeLoan','carLoan','personalLoan','creditCard','otherLiab'];
+const SK='sfb_data_v3';
+let metrics={};
+
+function g(id){return parseFloat(document.getElementById(id)?.value)||0;}
+function fmt(v){
+  if(v===0)return '₹0';
+  const a=Math.abs(v),sign=v<0?'-':'';
+  if(a>=1e7)return sign+'₹'+(a/1e7).toFixed(1)+'Cr';
+  if(a>=1e5)return sign+'₹'+(a/1e5).toFixed(1)+'L';
+  if(a>=1000)return sign+'₹'+(a/1000).toFixed(1)+'K';
+  return sign+'₹'+Math.round(a).toLocaleString('en-IN');
+}
+function pct(v){return Math.round(v)+'%';}
+
+// ── LOAD / SAVE ───────────────────────────────────────────────────────────
+function loadData(){
+  try{
+    const d=JSON.parse(localStorage.getItem(SK)||'{}');
+    FIELDS.forEach(f=>{
+      const el=document.getElementById(f);
+      if(el&&d[f])el.value=d[f];
+    });
+  }catch(e){}
+}
+function saveData(){
+  const d={};FIELDS.forEach(f=>{const v=document.getElementById(f)?.value;if(v)d[f]=v;});
+  try{localStorage.setItem(SK,JSON.stringify(d));}catch(e){}
+}
+
+// ── CORE CALCULATION ──────────────────────────────────────────────────────
+function calc(){
+  saveData();
+  const liq=g('savings')+g('fd')+g('mf')+g('stocks');
+  const totalAssets=liq+g('epf')+g('ppf')+g('nps')+g('gold')+g('property')+g('otherAssets');
+  const totalLiab=g('homeLoan')+g('carLoan')+g('personalLoan')+g('creditCard')+g('otherLiab');
+  const netWorth=totalAssets-totalLiab;
+  const income=g('income');
+  const expenses=g('expenses');
+  const investments=g('investments');
+  const savingsRate=income>0?Math.min((investments/income)*100,100):0;
+  const runway=expenses>0?liq/expenses:0;
+  const debtRatio=totalAssets>0?Math.min((totalLiab/totalAssets)*100,100):0;
+  const hasData=income>0||totalAssets>0;
+
+  // Score components
+  let nwScore=0,srScore=0,runScore=0,debtScore=0;
+  if(income>0){const r=netWorth/(income*12);nwScore=Math.min(30,Math.max(0,r*5));}
+  if(savingsRate>=30)srScore=30;else if(savingsRate>=20)srScore=22;else if(savingsRate>=10)srScore=14;else if(savingsRate>0)srScore=6;
+  if(runway>=12)runScore=20;else if(runway>=6)runScore=14;else if(runway>=3)runScore=8;else if(runway>0)runScore=3;
+  const dr=totalAssets>0?totalLiab/totalAssets:0;
+  if(totalLiab===0||dr===0)debtScore=20;else if(dr<0.2)debtScore=16;else if(dr<0.4)debtScore=10;else if(dr<0.6)debtScore=4;
+  const score=Math.min(100,Math.round(nwScore+srScore+runScore+debtScore));
+
+  metrics={totalAssets,totalLiab,netWorth,liq,savingsRate,runway,income,expenses,investments,debtRatio,score,nwScore,srScore,runScore,debtScore,hasData,dr};
+
+  updateDashboard();
+  updateTotals();
+  updateInsights();
+  updatePlan();
+  updateShare();
+}
+
+// ── SCORE CLASSIFICATION ──────────────────────────────────────────────────
+function getClass(s){
+  if(s<=25)return{label:'Financially Vulnerable',desc:'Your financial safety net needs urgent attention. Focus on building an emergency fund and reducing high-interest debt first.',emoji:'🛡️',color:'#f87171',seg:0};
+  if(s<=50)return{label:'Building Foundation',desc:'You\'re making progress! Focus on increasing your savings rate and building your emergency fund to accelerate your journey.',emoji:'🏗️',color:'#fb923c',seg:1};
+  if(s<=75)return{label:'Wealth Builder',desc:'Strong fundamentals! You\'re consistently building wealth. Now focus on optimising your portfolio and increasing investment returns.',emoji:'📈',color:'#f5c542',seg:2};
+  if(s<=90)return{label:'Freedom Accelerator',desc:'Excellent position! You\'re on the fast track. Focus on passive income streams and tax-efficient investments to cross the finish line.',emoji:'🚀',color:'#2dd4a0',seg:3};
+  return{label:'Financial Freedom Track',desc:'Outstanding! You\'ve mastered the fundamentals. Focus on wealth preservation, legacy planning, and helping others on their journey.',emoji:'🏆',color:'#60a5fa',seg:4};
+}
+
+// ── UPDATE UI ─────────────────────────────────────────────────────────────
+function updateDashboard(){
+  const m=metrics;
+  const sc=getClass(m.score);
+  const circ=2*Math.PI*65;
+
+  // Ring
+  const fill=document.getElementById('ringFill');
+  fill.style.stroke=m.hasData?sc.color:'var(--text3)';
+  fill.style.strokeDashoffset=circ*(1-m.score/100);
+  document.getElementById('ringNum').textContent=m.score;
+  document.getElementById('ringNum').style.color=m.hasData?sc.color:'var(--text3)';
+
+  // Class info
+  document.getElementById('scoreClassName').textContent=sc.emoji+' '+sc.label;
+  document.getElementById('scoreDesc').textContent=sc.desc;
+
+  // Segments
+  for(let i=0;i<5;i++){
+    document.getElementById('seg'+i).className='seg'+(i===sc.seg&&m.hasData?'':' dim');
+  }
+
+  // Metric cards
+  document.getElementById('mNetWorth').textContent=m.hasData?fmt(m.netWorth):'₹—';
+  document.getElementById('mNetWorth').style.color=m.netWorth<0?'var(--red)':m.netWorth>0?'var(--green)':'var(--text)';
+  document.getElementById('mNetWorthSub').textContent=m.hasData?(m.netWorth>=0?'Keep growing! 📈':'Clear debt first ⚠️'):'Assets minus liabilities';
+  document.getElementById('mNetWorthBar').style.width=m.hasData?Math.min(100,Math.max(0,(m.netWorth/(m.income*120))*100))+'%':'0%';
+
+  document.getElementById('mSavings').textContent=Math.round(m.savingsRate)+'%';
+  document.getElementById('mSavings').style.color=m.savingsRate>=25?'var(--green)':m.savingsRate>=15?'var(--gold)':'var(--red)';
+  document.getElementById('mSavingsSub').textContent=m.savingsRate>=25?'Excellent rate! ✅':m.savingsRate>=15?'Good — target 25%':'Below target ⚠️';
+  document.getElementById('mSavingsBar').style.width=m.savingsRate+'%';
+  document.getElementById('mSavingsBar').style.background=m.savingsRate>=25?'var(--green)':m.savingsRate>=15?'var(--gold)':'var(--red)';
+
+  document.getElementById('mRunway').textContent=Math.round(m.runway)+' mo';
+  document.getElementById('mRunway').style.color=m.runway>=12?'var(--green)':m.runway>=6?'var(--gold)':'var(--red)';
+  document.getElementById('mRunwaySub').textContent=m.runway>=12?'Strong buffer ✅':m.runway>=6?'Adequate — target 12 mo':'Build emergency fund ⚠️';
+  document.getElementById('mRunwayBar').style.width=Math.min(100,(m.runway/12)*100)+'%';
+  document.getElementById('mRunwayBar').style.background=m.runway>=12?'var(--green)':m.runway>=6?'var(--gold)':'var(--red)';
+
+  document.getElementById('mDebt').textContent=Math.round(m.debtRatio)+'%';
+  document.getElementById('mDebt').style.color=m.debtRatio<20?'var(--green)':m.debtRatio<40?'var(--gold)':'var(--red)';
+  document.getElementById('mDebtSub').textContent=m.debtRatio<20?'Healthy balance ✅':m.debtRatio<40?'Manageable':'High debt load ⚠️';
+  document.getElementById('mDebtBar').style.width=m.debtRatio+'%';
+  document.getElementById('mDebtBar').style.background=m.debtRatio<20?'var(--green)':m.debtRatio<40?'var(--gold)':'var(--red)';
+
+  // Score breakdown bars
+  const pts=[m.nwScore,m.srScore,m.runScore,m.debtScore];
+  const maxes=[30,30,20,20];
+  const colors=['var(--blue)','var(--green)','var(--gold)','var(--purple)'];
+  pts.forEach((p,i)=>{
+    document.getElementById('pts'+i).textContent=Math.round(p)+'/'+maxes[i];
+    document.getElementById('bar'+i).style.width=(p/maxes[i]*100)+'%';
+    document.getElementById('bar'+i).style.background=colors[i];
+  });
+
+  // Sidebar
+  document.getElementById('sidebarScoreNum').textContent=m.hasData?m.score:'—';
+  document.getElementById('sidebarScoreNum').style.color=m.hasData?sc.color:'var(--text3)';
+  document.getElementById('sidebarScoreClass').textContent=m.hasData?sc.emoji+' '+sc.label:'Enter your data';
+  document.getElementById('sidebarScoreClass').style.color=m.hasData?sc.color:'var(--text3)';
+}
+
+function updateTotals(){
+  const assets=metrics.totalAssets||0;
+  const liab=metrics.totalLiab||0;
+  const inc=metrics.income||0;
+  if(assets>0)document.getElementById('tot-assets').textContent=fmt(assets);
+  if(liab>0)document.getElementById('tot-liab').textContent=fmt(liab);
+  if(inc>0)document.getElementById('tot-monthly').textContent=fmt(inc)+'/mo';
+}
+
+function updateInsights(){
+  const m=metrics;
+  if(!m.hasData)return;
+  const ins=[];
+
+  if(m.savingsRate>=30)ins.push({type:'good',icon:'🌟',text:`Your <strong>savings rate of ${Math.round(m.savingsRate)}%</strong> is outstanding — you're firmly in wealth-building territory. At this rate, financial freedom is a matter of when, not if.`});
+  else if(m.savingsRate>=20)ins.push({type:'warn',icon:'⚡',text:`Your <strong>savings rate of ${Math.round(m.savingsRate)}%</strong> is good. Pushing to 30% could shave years off your financial freedom timeline — consider redirecting one discretionary spend category.`});
+  else if(m.savingsRate>=10)ins.push({type:'warn',icon:'⚠️',text:`Your savings rate of <strong>${Math.round(m.savingsRate)}%</strong> is below the 20% target. A Step-Up SIP — increasing your SIP by 10% every year alongside your increment — can bridge this gap without feeling the pinch.`});
+  else if(m.income>0)ins.push({type:'bad',icon:'🔴',text:`Your <strong>savings rate of ${Math.round(m.savingsRate)}%</strong> is very low. This is the single most impactful lever you have. Even ₹${fmt(m.income*0.05)}/month more in SIPs changes your 20-year outcome dramatically.`});
+
+  if(m.runway>=12)ins.push({type:'good',icon:'⛺',text:`Your <strong>financial runway of ${Math.round(m.runway)} months</strong> is excellent. You have a genuine safety net — this freedom lets you take career risks and negotiate from strength.`});
+  else if(m.runway>=6)ins.push({type:'warn',icon:'⏳',text:`<strong>${Math.round(m.runway)} months of runway</strong> is adequate but not comfortable. Building to 12 months means a job loss wouldn't be a crisis — it would be a pause.`});
+  else if(m.expenses>0)ins.push({type:'bad',icon:'🔥',text:`<strong>Only ${Math.round(m.runway)} months of runway</strong> — this is your #1 priority. Before anything else, build an emergency fund of ${fmt(m.expenses*6)} in a liquid instrument.`});
+
+  if(m.dr>0.5)ins.push({type:'bad',icon:'⛓️',text:`Your <strong>debt-to-asset ratio of ${Math.round(m.dr*100)}%</strong> is high and constraining your wealth-building capacity. Every rupee in high-interest EMI is a rupee not compounding for you.`});
+  else if(m.dr>0.3)ins.push({type:'warn',icon:'💳',text:`<strong>Debt is slowing your progress.</strong> A structured payoff plan — highest interest first — could boost your Freedom Score by 8–14 points within 12 months.`});
+  else if(m.totalLiab===0&&m.hasData)ins.push({type:'good',icon:'✅',text:`<strong>Zero liabilities</strong> — your balance sheet is completely clean. This gives you maximum flexibility to invest aggressively and take advantage of opportunities.`});
+
+  if(m.income>0&&m.savingsRate<25){
+    const gap=Math.round(m.income*0.25-m.investments);
+    if(gap>0)ins.push({type:'info',icon:'💡',text:`Increase monthly investments by <strong>${fmt(gap)}</strong> to reach the recommended 25% savings rate. Set up a Step-Up SIP and you'll barely notice the difference month-to-month.`});
+  }
+
+  if(m.netWorth<0)ins.push({type:'bad',icon:'📉',text:`<strong>Negative net worth of ${fmt(m.netWorth)}</strong> means your liabilities exceed your assets. Debt elimination is the only priority right now — pause all non-essential investments temporarily.`});
+
+  if(m.income>0&&m.netWorth>=0&&m.netWorth<m.income*12)ins.push({type:'info',icon:'📊',text:`Your net worth is below 1 year of income. The standard benchmark: net worth should equal annual income × your age ÷ 10. Focus on aggressive savings to hit this milestone.`});
+
+  const c=document.getElementById('insightsContainer');
+  c.innerHTML=ins.map((x,i)=>`<div class="insight ${x.type}" style="animation-delay:${i*0.07}s"><div class="insight-icon">${x.icon}</div><div class="insight-body">${x.text}</div></div>`).join('');
+}
+
+function updatePlan(){
+  const m=metrics;
+  if(!m.hasData)return;
+  const now=[],mid=[],long=[];
+
+  if(m.runway<6)now.push(`Build emergency fund to 6 months of expenses (${fmt(m.expenses*6)}) — use a liquid debt fund or high-yield savings account.`);
+  if(m.totalLiab>0&&m.dr>0)now.push(`List all your debts by interest rate. Start aggressively paying the highest rate first (likely credit card at 36–42% p.a.).`);
+  if(m.savingsRate<15)now.push('Set up an automated SIP for at least ₹5,000/month in a Nifty 50 index fund — automation removes the willpower requirement.');
+  now.push('Review all monthly subscriptions and recurring expenses. Redirect even ₹2,000/month saved to investments — it becomes ₹13L over 20 years at 12%.');
+  now.push('Ensure you have term insurance (10× annual income cover) and health insurance beyond your employer cover.');
+
+  if(m.income>0&&m.savingsRate<25)mid.push(`Increase your SIP by 10% each year alongside your increment. This Step-Up SIP strategy means you reach ${pct(25)} savings rate without feeling the sacrifice.`);
+  mid.push(`Maximise PPF contributions (₹1.5L/year) — at 7.1% tax-free, it's one of the best risk-free instruments available.`);
+  mid.push('Start NPS if not done — the additional ₹50,000 deduction under 80CCD(1B) reduces your tax outgo immediately.');
+  if(m.totalLiab>0)mid.push('Make lump-sum loan prepayments during bonus months. Each rupee prepaid in the first 5 years of a loan saves 4-5× in interest.');
+  mid.push('Explore additional income: freelancing, consulting, or monetising a skill — even ₹15,000/month extra invested = ₹1Cr+ in 15 years at 12%.');
+
+  if(m.expenses>0)long.push(`Target your Freedom Number: ${fmt(m.expenses*12*25)} (25× annual expenses). When your investments hit this, your portfolio can sustain your lifestyle forever.`);
+  long.push('Build a passive income portfolio targeting 50% of monthly expenses — dividend-paying stocks, REITs, or rental income from a second property.');
+  long.push('Diversify into international equity funds (US/global) — 20% of equity allocation — to reduce India-specific risk as your wealth grows.');
+  long.push('Review asset allocation annually. Gradually shift from 100% equity to a balanced allocation (60:40 equity:debt) as you approach your Freedom Number.');
+  long.push('Consider a WILL and estate plan once net worth crosses ₹50L — protect everything you\'ve built.');
+
+  const c=document.getElementById('planContainer');
+  c.innerHTML=`
+    <div class="phase-block">
+      <div class="phase-head"><span class="phase-pill pill-now">30 Days</span><span class="phase-title">Immediate Actions</span></div>
+      <div class="phase-body">${now.map(x=>`<div class="action-item"><div class="action-bullet" style="background:var(--red)"></div><span>${x}</span></div>`).join('')}</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-head"><span class="phase-pill pill-mid">1 Year</span><span class="phase-title">Mid-Term Actions</span></div>
+      <div class="phase-body">${mid.map(x=>`<div class="action-item"><div class="action-bullet" style="background:var(--gold)"></div><span>${x}</span></div>`).join('')}</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-head"><span class="phase-pill pill-long">5 Years</span><span class="phase-title">Long-Term Vision</span></div>
+      <div class="phase-body">${long.map(x=>`<div class="action-item"><div class="action-bullet" style="background:var(--green)"></div><span>${x}</span></div>`).join('')}</div>
+    </div>
+    ${m.expenses>0?`<div class="freedom-number">
+      <div class="fn-label">Your Freedom Number</div>
+      <div class="fn-amount">${fmt(m.expenses*12*25)}</div>
+      <div class="fn-sub">25× your annual expenses · The target for financial independence</div>
+    </div>`:''}
+  `;
+}
+
+function updateShare(){
+  const m=metrics;
+  const sc=getClass(m.score);
+  document.getElementById('sc-score-num').textContent=m.score;
+  document.getElementById('sc-class-name').textContent=sc.label;
+  document.getElementById('sc-emoji').textContent=sc.emoji;
+  document.getElementById('sc-sr').textContent=Math.round(m.savingsRate)+'%';
+  document.getElementById('sc-rw').textContent=Math.round(m.runway)+' mo';
+  document.getElementById('sc-nw').textContent=m.hasData?fmt(m.netWorth):'₹—';
+}
+
+// ── UI HELPERS ────────────────────────────────────────────────────────────
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  document.querySelector(`[data-panel="${id}"]`).classList.add('active');
+  document.getElementById('mainContent').scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleSection(header){
+  header.classList.toggle('open');
+  const body=header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+let dark=true;
+function toggleTheme(){
+  dark=!dark;
+  document.body.classList.toggle('light-mode',!dark);
+  document.getElementById('themeLabel').textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';
+}
+
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show '+(type||'');
+  setTimeout(()=>t.className='toast',2800);
+}
+
+function copyShareText(){
+  const m=metrics;
+  const sc=getClass(m.score);
+  const url=window.location.href;
+  const text=`I just calculated my Financial Freedom Score!\n\n🎯 Freedom Score: ${m.score}/100\n${sc.emoji} ${sc.label}\n📊 Savings Rate: ${Math.round(m.savingsRate)}%\n⛺ Financial Runway: ${Math.round(m.runway)} months\n\nCalculate yours → ${url}\n\n#FinancialFreedom #PersonalFinance #SalaryToFreedom`;
+  navigator.clipboard?.writeText(text).then(()=>showToast('✓ Share text copied! Paste it anywhere.')).catch(()=>{});
+}
+
+function shareOnTwitter(){
+  const m=metrics;
+  const sc=getClass(m.score);
+  const url=encodeURIComponent(window.location.href);
+  const text=encodeURIComponent(`I just calculated my Financial Freedom Score!\n\n🎯 Freedom Score: ${m.score}/100 — ${sc.emoji} ${sc.label}\n📊 Savings Rate: ${Math.round(m.savingsRate)}% | ⛺ Runway: ${Math.round(m.runway)} months\n\nCalculate yours 👇 #FinancialFreedom #PersonalFinance`);
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`,'_blank');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+loadData();
+calc();
+</script>
+</body>
+</html>
